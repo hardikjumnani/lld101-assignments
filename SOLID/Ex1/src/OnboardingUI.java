@@ -1,0 +1,33 @@
+import java.util.*;
+
+public class OnboardingUI {
+    public void printWelcome() {
+        System.out.println("=== Student Onboarding ===");
+    }
+
+    public void printInput(String raw) {
+        System.out.println("INPUT: " + raw);
+    }
+
+    public void printErrors(List<String> errors) {
+        System.out.println("ERROR: cannot register");
+        for (String e : errors) {
+            System.out.println("- " + e);
+        }
+    }
+
+    public void printSuccess(String id, int count, StudentRecord rec) {
+        System.out.println("OK: created student " + id);
+        System.out.println("Saved. Total students: " + count);
+        System.out.println("CONFIRMATION:");
+        System.out.println(rec);
+    }
+
+    public void printDump(List<StudentRecord> students) {
+        System.out.println("\n-- DB DUMP --");
+        System.out.println("| ID             | NAME | PROGRAM |");
+        for (StudentRecord s : students) {
+            System.out.printf("| %-14s | %-4s | %-7s |\n", s.getId(), s.getName(), s.getProgram());
+        }
+    }
+}
